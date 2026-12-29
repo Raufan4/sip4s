@@ -1,0 +1,14 @@
+# Opsional: MySQL siap pakai (schema + seed otomatis). Jalankan: docker compose up -d
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+    ports: ["3306:3306"]
+    volumes:
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/1-schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/2-seed.sql:ro
+      - dbdata:/var/lib/mysql
+volumes:
+  dbdata:
